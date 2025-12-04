@@ -24,7 +24,7 @@ final isEnabled = await AppleLockdownMode().isLockdownModeEnabled();
 
 ## Info
 
-apple_lockdown_mode version: 0.0.1
+apple_lockdown_mode version: 1.0.0
 
 ## License
 

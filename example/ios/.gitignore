@@ -8,6 +8,7 @@
 .sconsign.dblite
 .tags*
 **/.vagrant/
+**/.build/
 **/DerivedData/
 Icon?
 **/Pods/

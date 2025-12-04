@@ -28,6 +28,10 @@ xcuserdata
 
 *.moved-aside
 
+.build/
+.swiftpm/
+Package.resolved
+
 *.pyc
 *sync/
 Icon?
