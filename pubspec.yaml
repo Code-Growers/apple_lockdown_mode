@@ -1,6 +1,6 @@
 name: apple_lockdown_mode
 description: Handy flutter plugin which simplifies apple lockdown mode detection.
-version: 1.0.0
+version: 1.0.1
 repository: https://github.com/Code-Growers/apple_lockdown_mode
 issue_tracker: https://github.com/Code-Growers/apple_lockdown_mode/issues
 homepage: https://codegrowers.tech
