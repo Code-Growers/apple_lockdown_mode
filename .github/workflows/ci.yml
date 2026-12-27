@@ -23,7 +23,7 @@ jobs:
 
   ios:
     runs-on: macos-26
-    timeout-minutes: 30
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
@@ -42,15 +42,17 @@ jobs:
           device=$(xcrun simctl create test-iphone "iPhone 17")
           xcrun simctl bootstatus "$device" -b
           echo "DEVICE=$device" >> "$GITHUB_ENV"
+      - name: Build the example
+        run: flutter build ios --simulator --debug
       - name: Lockdown Mode off
-        run: flutter test integration_test -d "$DEVICE"
+        run: ../.github/integration_test.sh -d "$DEVICE"
       - name: Lockdown Mode on
         run: |
           flutter build ios --simulator --debug
           xcrun simctl install "$DEVICE" build/ios/iphonesimulator/Runner.app
           data=$(xcrun simctl get_app_container "$DEVICE" tech.codegrowers.applelockdownmode data)
           xcrun simctl spawn "$DEVICE" defaults write "$data/Library/Preferences/.GlobalPreferences" LDMGlobalEnabled -bool true
-          flutter test integration_test -d "$DEVICE" --dart-define=LOCKDOWN_MODE=true
+          ../.github/integration_test.sh -d "$DEVICE" --dart-define=LOCKDOWN_MODE=true
       - name: Native tests
         run: |
           flutter build ios --config-only --simulator --debug
