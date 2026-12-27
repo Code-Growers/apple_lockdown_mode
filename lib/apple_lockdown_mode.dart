@@ -8,7 +8,8 @@ class AppleLockdownMode {
   /// Works only on iOS and iPadOS. On other platforms and on the web, false is
   /// returned. Lockdown Mode exists since iOS 16.
   ///
-  /// It is also false in an app that the user has excluded from Lockdown Mode.
+  /// It should also be false in an app that the user has excluded from Lockdown
+  /// Mode.
   Future<bool> isLockdownModeEnabled() {
     if (!kIsWeb && defaultTargetPlatform == TargetPlatform.iOS) {
       return AppleLockdownModePlatform.instance.isLockdownModeEnabled();
