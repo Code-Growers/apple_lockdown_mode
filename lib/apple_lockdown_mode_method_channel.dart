@@ -12,7 +12,7 @@ class MethodChannelAppleLockdownMode extends AppleLockdownModePlatform {
 
   @override
   Future<bool> isLockdownModeEnabled() async {
-    final bool? isEnabled = await methodChannel.invokeMethod(
+    final isEnabled = await methodChannel.invokeMethod<bool>(
       'IsLockdownModeEnabled',
     );
     return isEnabled ?? false;

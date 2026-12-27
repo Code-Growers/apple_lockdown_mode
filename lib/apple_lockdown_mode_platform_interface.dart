@@ -21,6 +21,8 @@ abstract class AppleLockdownModePlatform extends PlatformInterface {
 
   /// Returns whether Lockdown Mode is enabled.
   Future<bool> isLockdownModeEnabled() {
-    throw UnimplementedError('isProtected() has not been implemented.');
+    throw UnimplementedError(
+      'isLockdownModeEnabled() has not been implemented.',
+    );
   }
 }

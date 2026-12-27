@@ -1,16 +1,19 @@
 # apple_lockdown_mode_example
 
-Demonstrates how to use the apple_lockdown_mode plugin.
+Shows whether Lockdown Mode is enabled on the device.
 
-## Getting Started
+## Integration tests
 
-This project is a starting point for a Flutter application.
+Run them on a simulator or a device where Lockdown Mode is off:
 
-A few resources to get you started if this is your first Flutter project:
+```sh
+flutter test integration_test
+```
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+A simulator has no switch for Lockdown Mode, but you can change the setting behind it:
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+```sh
+xcrun simctl spawn booted defaults write -g LDMGlobalEnabled -bool true
+flutter test integration_test --dart-define=LOCKDOWN_MODE=true
+xcrun simctl spawn booted defaults delete -g LDMGlobalEnabled
+```

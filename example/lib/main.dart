@@ -13,6 +13,8 @@ class MyApp extends StatefulWidget {
 }
 
 class _MyAppState extends State<MyApp> {
+  final _isEnabled = AppleLockdownMode().isLockdownModeEnabled();
+
   @override
   Widget build(BuildContext context) {
     return WidgetsApp(
@@ -23,7 +25,7 @@ class _MyAppState extends State<MyApp> {
         color: const Color(0xFFFFFFFF),
         child: Center(
           child: FutureBuilder(
-            future: AppleLockdownMode().isLockdownModeEnabled(),
+            future: _isEnabled,
             builder: (context, snapshot) {
               if (snapshot.hasData) {
                 return Text(

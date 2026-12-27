@@ -1,26 +1,31 @@
 import Flutter
-import UIKit
 import XCTest
 
 @testable import apple_lockdown_mode
 
-// This demonstrates a simple unit test of the Swift portion of this plugin's implementation.
-//
-// See https://developer.apple.com/documentation/xctest for more information about using XCTest.
-
+/// `integration_test` checks the plugin from Dart. These tests cover what it cannot do there.
 class RunnerTests: XCTestCase {
+  private let setting = "LDMGlobalEnabled"
 
-  func testGetPlatformVersion() {
-    let plugin = AppleLockdownModePlugin()
-
-    let call = FlutterMethodCall(methodName: "getPlatformVersion", arguments: [])
-
-    let resultExpectation = expectation(description: "result block must be called.")
-    plugin.handle(call) { result in
-      XCTAssertEqual(result as! String, "iOS " + UIDevice.current.systemVersion)
-      resultExpectation.fulfill()
-    }
-    waitForExpectations(timeout: 1)
+  override func tearDown() {
+    UserDefaults.standard.removeObject(forKey: setting)
   }
 
+  private func answer(to method: String) -> Any? {
+    var answer: Any?
+    let call = FlutterMethodCall(methodName: method, arguments: nil)
+    AppleLockdownModePlugin().handle(call) { answer = $0 }
+    return answer
+  }
+
+  func testReadsTheSettingOnEveryCall() {
+    for enabled in [true, false, true] {
+      UserDefaults.standard.set(enabled, forKey: setting)
+      XCTAssertEqual(answer(to: "IsLockdownModeEnabled") as? Bool, enabled)
+    }
+  }
+
+  func testUnknownMethodIsNotImplemented() {
+    XCTAssertTrue(answer(to: "unknown") as AnyObject === FlutterMethodNotImplemented)
+  }
 }
