@@ -1,3 +1,9 @@
+## 1.2.0
+
+- Ask WebKit for the state through [`isLockdownModeEnabled`](https://developer.apple.com/documentation/webkit/wkwebpagepreferences/islockdownmodeenabled), which Apple documents, instead of reading a system setting that it does not document.
+- The result is now `false` in an app that the user excluded from Lockdown Mode. It used to be `true` there.
+- WebKit remembers the state while the app runs, so a change can need a restart of the app. Turning Lockdown Mode on restarts the device anyway.
+
 ## 1.1.0
 
 - Require Dart 3.14 and Flutter 3.50. Apps on an older Flutter keep getting 1.0.1.

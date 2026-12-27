@@ -46,7 +46,10 @@ jobs:
         run: flutter test integration_test -d "$DEVICE"
       - name: Lockdown Mode on
         run: |
-          xcrun simctl spawn "$DEVICE" defaults write -g LDMGlobalEnabled -bool true
+          flutter build ios --simulator --debug
+          xcrun simctl install "$DEVICE" build/ios/iphonesimulator/Runner.app
+          data=$(xcrun simctl get_app_container "$DEVICE" tech.codegrowers.applelockdownmode data)
+          xcrun simctl spawn "$DEVICE" defaults write "$data/Library/Preferences/.GlobalPreferences" LDMGlobalEnabled -bool true
           flutter test integration_test -d "$DEVICE" --dart-define=LOCKDOWN_MODE=true
       - name: Native tests
         run: |

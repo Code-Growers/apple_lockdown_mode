@@ -1,16 +1,11 @@
 import Flutter
+import WebKit
 import XCTest
 
 @testable import apple_lockdown_mode
 
 /// `integration_test` checks the plugin from Dart. These tests cover what it cannot do there.
 class RunnerTests: XCTestCase {
-  private let setting = "LDMGlobalEnabled"
-
-  override func tearDown() {
-    UserDefaults.standard.removeObject(forKey: setting)
-  }
-
   private func answer(to method: String) -> Any? {
     var answer: Any?
     let call = FlutterMethodCall(methodName: method, arguments: nil)
@@ -18,11 +13,12 @@ class RunnerTests: XCTestCase {
     return answer
   }
 
-  func testReadsTheSettingOnEveryCall() {
-    for enabled in [true, false, true] {
-      UserDefaults.standard.set(enabled, forKey: setting)
-      XCTAssertEqual(answer(to: "IsLockdownModeEnabled") as? Bool, enabled)
-    }
+  @available(iOS 16.0, *)
+  func testIgnoresWhatTheAppChoosesForItsOwnWebPages() throws {
+    let before = try XCTUnwrap(answer(to: "IsLockdownModeEnabled") as? Bool)
+    let page = WKWebpagePreferences()
+    page.isLockdownModeEnabled = true
+    XCTAssertEqual(answer(to: "IsLockdownModeEnabled") as? Bool, before)
   }
 
   func testUnknownMethodIsNotImplemented() {

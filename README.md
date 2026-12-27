@@ -4,6 +4,8 @@ Simple and easy to use plugin for [apple lockdown mode](https://support.apple.co
 
 Lockdown Mode exists on iOS 16+ and iPadOS 16+. On iOS 15, on other platforms and on the web, the result is `false`.
 
+The result is the state for your app: it is also `false` when the user has excluded the app from Lockdown Mode in the settings. It can take a restart of the app until such a change shows.
+
 The package needs Flutter 3.50 or newer. Apps on an older Flutter keep getting version 1.0.1.
 
 ## Installation
@@ -26,7 +28,7 @@ final isEnabled = await AppleLockdownMode().isLockdownModeEnabled();
 
 ## Info
 
-apple_lockdown_mode version: 1.1.0
+apple_lockdown_mode version: 1.2.0
 
 ## License
 

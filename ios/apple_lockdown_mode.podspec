@@ -4,7 +4,7 @@
 #
 Pod::Spec.new do |s|
   s.name             = 'apple_lockdown_mode'
-  s.version          = '1.1.0'
+  s.version          = '1.2.0'
   s.summary          = 'Flutter plugin to detect lockdown mode.'
   s.description      = <<-DESC
 Simple flutter plugin project to get information whether lockdown mode is enabled on device.
@@ -14,6 +14,7 @@ Simple flutter plugin project to get information whether lockdown mode is enable
   s.author           = { 'Code Growers s.r.o.' => 'adam.kvasnicka@codegrowers.tech' }
   s.source           = { :path => '.' }
   s.source_files = 'apple_lockdown_mode/Sources/apple_lockdown_mode/**/*.swift'
+  s.frameworks = 'WebKit'
   s.dependency 'Flutter'
   s.platform = :ios, '15.0'
 

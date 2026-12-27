@@ -1,5 +1,5 @@
 PODS:
-  - apple_lockdown_mode (1.1.0):
+  - apple_lockdown_mode (1.2.0):
     - Flutter
   - Flutter (1.0.0)
   - integration_test (0.0.1):
@@ -19,7 +19,7 @@ EXTERNAL SOURCES:
     :path: ".symlinks/plugins/integration_test/ios"
 
 SPEC CHECKSUMS:
-  apple_lockdown_mode: b4683cad49964bd1be5d255f6aa6b148f0aa4eb7
+  apple_lockdown_mode: a4e2188fba338f1b327438188bdb4f7e65b20334
   Flutter: 71a624a5bc0c04062bf19101d501e466baf2fb47
   integration_test: 4a889634ef21a45d28d50d622cf412dc6d9f586e
 

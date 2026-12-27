@@ -1,5 +1,5 @@
 import Flutter
-import UIKit
+import WebKit
 
 public class AppleLockdownModePlugin: NSObject, FlutterPlugin {
     static let channelName = "tech.codegrowers.applelockdownmode/apple_lockdown_mode_plugin"
@@ -14,6 +14,14 @@ public class AppleLockdownModePlugin: NSObject, FlutterPlugin {
         guard call.method == "IsLockdownModeEnabled" else {
             return result(FlutterMethodNotImplemented)
         }
-        result((UserDefaults.standard.object(forKey: "LDMGlobalEnabled") as? Bool) ?? false)
+        result(isLockdownModeEnabled)
+    }
+
+    /// New preferences for a web page start with the state that the system has for this app.
+    private var isLockdownModeEnabled: Bool {
+        guard #available(iOS 16.0, *) else {
+            return false
+        }
+        return WKWebpagePreferences().isLockdownModeEnabled
     }
 }
